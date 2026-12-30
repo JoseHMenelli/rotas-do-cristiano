@@ -18,15 +18,21 @@ function abrirLink(link) {
     const seguir = url.match(/^https:\/\/consent\.google\.[^?]*\?.*?continue=([^&]+)/);
     if (seguir) url = decodeURIComponent(seguir[1]);
   }
-  const noCorpo = corpo.match(/!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/) || corpo.match(/center=(-?\d{1,2}\.\d+)(?:%2C|,)(-?\d{1,3}\.\d+)/);
-  const p = noCorpo && pontoValido(noCorpo[1], noCorpo[2]);
+  // Pino do lugar escrito na página vale como exato. Centro da tela é só palpite: fica por último e nunca passa por exato.
+  const pino = corpo.match(/!3d(-?\d{1,2}\.\d{4,})!4d(-?\d{1,3}\.\d{4,})/), p = pino && pontoValido(pino[1], pino[2]);
   if (p) return { lat: p.lat, lng: p.lng, precisao: 'link', aviso: 'Confira o pino no mapa' };
   const lugar = url.match(/\/maps\/(?:place|search)\/([^/@?]+)/) || url.match(/[?&]address=([^&]+)/) || url.match(/[?&](?:q|query|daddr|destination|name)=([^&]+)/);
-  if (!lugar) return null;
+  if (!lugar) return centroDaTela(corpo);
   const nome = decodeURIComponent(lugar[1].replace(/\+/g, ' '));
   const g = Maps.newGeocoder().setRegion('br').setLanguage('pt-BR').setBounds(-21.31, -41.88, -17.89, -39.66).geocode(nome);
-  const l = g.status === 'OK' && g.results[0].geometry.location, q = l && pontoValido(l.lat, l.lng);
-  return q ? { lat: q.lat, lng: q.lng, precisao: 'endereco', aviso: 'Pino pelo nome do lugar, confira no mapa' } : null;
+  const l = g.status === 'OK' && g.results[0].geometry.location, q = l && pontoValido(l.lat, l.lng), tipos = (l && g.results[0].types) || [];
+  if (tipos.includes('country') || tipos.includes('administrative_area_level_1')) return null;      // só achou o país ou o estado: não serve
+  if (tipos.includes('locality') || tipos.includes('administrative_area_level_2')) return { lat: q.lat, lng: q.lng, precisao: 'cidade', aviso: 'O link só trouxe a cidade. Use "minha localização" na visita' };
+  return q ? { lat: q.lat, lng: q.lng, precisao: 'endereco', aviso: 'Pino pelo nome do lugar, confira no mapa' } : centroDaTela(corpo);
+}
+function centroDaTela(corpo) {
+  const m = corpo.match(/center=(-?\d{1,2}\.\d{4,})(?:%2C|,)(-?\d{1,3}\.\d{4,})/), p = m && pontoValido(m[1], m[2]);
+  return p ? { lat: p.lat, lng: p.lng, precisao: 'endereco', aviso: 'Pino aproximado, confira no mapa' } : null;
 }
 
 function completarLocal(c) {

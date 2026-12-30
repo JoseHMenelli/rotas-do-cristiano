@@ -50,6 +50,9 @@ function pontoValido(lat, lng) {
 
 const acharUrl = texto => (String(texto ?? '').match(/https?:\/\/[^\s<>"]+/i) || [''])[0].replace(/[).,;]+$/, '');
 
+/* Exato = veio de coordenada ou do GPS. Pino achado pela cidade ou pelo nome do lugar é só aproximado. */
+const pontoExato = c => temPonto(c) && !['cidade', 'endereco'].includes(c.precisao);
+
 /* Link do Google Maps ou do Apple Maps sem coordenada à vista: quem resolve é o robô da planilha. */
 function ehLinkCurto(texto) {
   return /^https?:\/\/(maps\.app\.goo\.gl\/|goo\.gl\/maps\/|g\.co\/kgs\/|share\.google\/|(www\.)?google\.com(\.br)?\/maps[/?]|maps\.google\.com(\.br)?[/?]|maps\.apple(\.com)?[/?])/i.test(acharUrl(texto)) && !extrairCoordenada(texto);
@@ -256,7 +259,7 @@ function validarCliente(c) {
 function faltaParaDcn(c) {
   const pede = { nome: 'nome', telefone: 'telefone', cpf: 'CPF ou CNPJ', cidade: 'cidade', consumo: 'consumo em kWh', telhado: 'telhado', padrao: 'padrão', pagamento: 'forma de pagamento' };
   const falta = Object.keys(pede).filter(k => !String(c[k] ?? '').trim()).map(k => pede[k]);
-  if (!temPonto(c) || c.precisao === 'cidade') falta.push('localização exata');
+  if (!pontoExato(c)) falta.push('localização exata');
   return falta;
 }
 
@@ -266,7 +269,7 @@ function mensagemDcn(c, vendedor = 'Cristiano') {
   campo('CPF/CNPJ', c.cpf); campo('Telefone', c.telefone);
   campo('Endereço', [c.endereco, c.cidade].filter(Boolean).join(', '));
   campo('Referência', c.referencia);
-  if (temPonto(c) && c.precisao !== 'cidade') campo('Localização', `https://maps.google.com/?q=${coord(c)}`);
+  if (pontoExato(c)) campo('Localização', `https://maps.google.com/?q=${coord(c)}`);
   campo('Instalação (UC)', c.instalacao); campo('Consumo médio', c.consumo && `${c.consumo} kWh`);
   campo('Conta de luz', c.contaLuz && `R$ ${c.contaLuz}`); campo('Telhado', c.telhado);
   campo('Padrão', c.padrao); campo('Pagamento', c.pagamento); campo('Observações', c.observacoes);
@@ -294,7 +297,7 @@ function paraCsv(linhas, colunas) {
 }
 
 if (typeof module !== 'undefined') module.exports = {
-  STATUS, ENCERRADOS, RESULTADOS, FATOR_ESTRADA, KMH_MEDIA, statusDe, temPonto, semAcento, novoId, acharUrl, ehLinkCurto,
+  STATUS, ENCERRADOS, RESULTADOS, FATOR_ESTRADA, KMH_MEDIA, statusDe, temPonto, pontoExato, semAcento, novoId, acharUrl, ehLinkCurto,
   extrairCoordenada, municipioDoPonto, sedeDoMunicipio, distanciaKm, ordenarVisitas, vizinhoE2opt, pertoDe, linkMaps, linkWaze,
   linksDaRota, dataLocal, somarDias, dataBr, diasEntre, textoRetorno, telefoneWhats, validarCliente, faltaParaDcn,
   mensagemDcn, linkWhatsTexto, resumoPeriodo, paraCsv,

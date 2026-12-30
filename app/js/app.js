@@ -329,7 +329,7 @@ function folhaVisita(id) {
     ${campo('retorno', 'Ou escolha a data', '', `type="date" min="${hoje}"`)}
     ${campo('proximoPasso', 'O que falta fazer?', '', 'placeholder="Levar proposta, pegar conta de luz"')}
     <div class="campo"><span class="r">Fotos</span><label class="b" for="fotos" style="width:100%">${ic('foto')}Telhado, padrão ou conta de luz</label><input id="fotos" type="file" accept="image/*" multiple hidden><div class="fotos" id="previas"></div></div>
-    ${!temPonto(c) || c.precisao === 'cidade' ? `<label class="linha b" style="justify-content:flex-start"><input type="checkbox" id="gravarPonto" checked>Guardar este lugar como a localização dele</label>` : ''}`,
+    ${!pontoExato(c) ? `<label class="linha b" style="justify-content:flex-start"><input type="checkbox" id="gravarPonto" checked>Guardar este lugar como a localização dele</label>` : ''}`,
     '<button class="b cheio g" data-acao="salvarVisita">Salvar visita</button>', { tipo: 'visita', id, fotos: [], gps: null });
   const f = folhaAtual;
   pegarGps().then(p => { f.gps = p; }).catch(() => {});

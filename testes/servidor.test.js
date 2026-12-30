@@ -41,6 +41,11 @@ test('robô do link: passa pela tela de consentimento, usa o nome do lugar e nã
   assert.equal(g.G.abrirLink('https://www.google.com/maps/search/?api=1&query=Padaria+Central,+Itarana').lat, -19.87);
   assert.equal(g.G.abrirLink('https://maps.app.goo.gl/fora'), null); assert.ok(!g.log.buscas.some(u => u.includes('site-ruim')));
 });
+test('robô do link: centro da tela não passa por lugar exato, e nome vale mais que ele', () => {
+  const u = 'https://maps.apple.com/?q=Loja', g = criarGoogle({ links: { [u]: { corpo: 'center=-20.33,-40.28' } }, lugares: { Loja: { lat: -20.3597, lng: -40.2989 } } });
+  assert.deepEqual({ ...g.G.abrirLink(u), aviso: '' }, { lat: -20.3597, lng: -40.2989, precisao: 'endereco', aviso: '' });
+  const h = criarGoogle({ links: { [u]: { corpo: 'center=-20.33,-40.28' } } }); assert.equal(h.G.abrirLink(u), null);
+});
 test('robô do link: falhou, avisa e desiste depois de 5 tentativas', () => {
   const g = criarGoogle(); g.pedir({ acao: 'sincronizar', clientes: [cli('a', { link: curto })] });
   for (let i = 0; i < 8; i++) g.G.roboPendencias();

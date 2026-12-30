@@ -29,6 +29,11 @@ test('reconhece link curto', () => {
   assert.deepEqual(R.extrairCoordenada('https://maps.apple.com/place?coordinate=-20.26381,-40.41653&name=Casa'), ponto(-20.26381, -40.41653));
   assert.ok(!R.ehLinkCurto('https://maps.google.com/?q=-20.1,-40.1') && !R.ehLinkCurto('https://drive.google.com/x') && !R.ehLinkCurto('https://site-falso.com/maps.app.goo.gl/x'));
 });
+test('pino pelo nome do lugar não vai para a DCN como localização exata', () => {
+  const c = { nome: 'Ana', lat: -20.1, lng: -40.1, precisao: 'endereco' };
+  assert.ok(!R.mensagemDcn(c, 'X').includes('-20.1') && R.faltaParaDcn(c).includes('localização exata'));
+  assert.ok(R.mensagemDcn({ ...c, precisao: 'gps' }, 'X').includes('-20.1'));
+});
 test('descobre o município pelo ponto, sem internet: as 78 sedes', () => {
   const erradas = MUNICIPIOS_ES.filter(m => R.municipioDoPonto(m.s[0], m.s[1], MUNICIPIOS_ES) !== m.n).map(m => m.n);
   assert.equal(MUNICIPIOS_ES.length, 78);
