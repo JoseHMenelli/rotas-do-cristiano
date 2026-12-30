@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rotas do Cristiano</title>
+<meta name="theme-color" content="#0f2240">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rotas">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="topo"><h1 id="titulo">Hoje</h1><button id="sinal" data-acao="sincronizar" aria-live="polite"></button></header>
+<main>
+  <section id="tela-hoje"></section>
+  <section id="tela-mapa" hidden><div id="mapa"></div><div id="filtroMapa"></div><button id="ondeEstou" data-acao="ondeEstou" aria-label="Mostrar onde estou"></button><div id="cartaoMapa"></div></section>
+  <section id="tela-clientes" hidden></section>
+  <section id="tela-mais" hidden></section>
+</main>
+<nav id="abas" aria-label="Telas do app"></nav>
+<div id="folha" hidden role="dialog" aria-modal="true"></div>
+<div id="recado" role="status" aria-live="polite"></div>
+<script src="vendor/leaflet.js"></script>
+<script src="js/mapa-es.js"></script>
+<script src="js/regras.js"></script>
+<script src="js/banco.js"></script>
+<script src="js/sincronia.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
