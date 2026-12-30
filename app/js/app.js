@@ -267,7 +267,7 @@ function conferirLocal(id) {
   const t = $('#' + id).value, p = extrairCoordenada(t), a = $('#achou');
   a.className = 'achou';
   if (p) { const m = municipioDoPonto(p.lat, p.lng, MUNICIPIOS_ES); a.textContent = m ? `Localização certa: ${m}` : 'Localização certa'; const s = $('#cidade'); if (s && m) s.value = m; }
-  else if (ehLinkCurto(t)) { a.classList.add('espera'); a.textContent = S.ativo ? 'O pino aparece assim que houver sinal.' : 'Link curto: precisa da planilha ligada para virar pino.'; }
+  else if (ehLinkCurto(t)) { a.classList.add('espera'); a.textContent = S.ativo ? 'O pino aparece assim que houver sinal.' : 'Este link precisa da planilha ligada para virar pino.'; }
   else a.textContent = '';
   if (folhaAtual) folhaAtual.ponto = p;
   return p;
@@ -449,7 +449,7 @@ const ACOES = {
   ondeEstou: async () => { try { Mapa.mostrarEu(await pegarGps()); } catch (e) { recado(e.message); } },
   salvarPartida: async () => {
     const p = extrairCoordenada($('#linkPartida').value);
-    if (!p) { $('#erro-linkPartida').textContent = ehLinkCurto($('#linkPartida').value) ? 'Link curto não serve aqui. Use "onde estou agora" quando estiver no lugar.' : 'Cole a localização ou use onde você está agora.'; return; }
+    if (!p) { $('#erro-linkPartida').textContent = ehLinkCurto($('#linkPartida').value) ? 'Este link não serve aqui. Use "onde estou agora" quando estiver no lugar.' : 'Cole a localização ou use onde você está agora.'; return; }
     S.partida = { nome: $('#nomePartida').value.trim() || 'casa', ...p }; S.voltar = $('#voltar').checked;
     await Banco.salvarConfig('partida', S.partida); await Banco.salvarConfig('voltar', S.voltar);
     fecharFolha(); recado('Rotas recalculadas');

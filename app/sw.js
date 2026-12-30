@@ -1,6 +1,6 @@
 /* SERVICE WORKER: guarda o próprio app no celular, para ele abrir sem internet.
    Mudou qualquer arquivo do app? Aumente a VERSAO aqui, senão o celular continua com o antigo. */
-const VERSAO = 'rotas-1.0.0';
+const VERSAO = 'rotas-1.0.1';
 const ARQUIVOS = ['./', 'index.html', 'app.css', 'manifest.webmanifest', 'vendor/leaflet.js', 'vendor/leaflet.css', 'icones/icone-180.png', 'icones/icone-192.png', 'icones/icone-512.png',
   'js/mapa-es.js', 'js/regras.js', 'js/banco.js', 'js/sincronia.js', 'js/mapa.js', 'js/app.js'];
 

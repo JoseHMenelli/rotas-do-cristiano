@@ -3,7 +3,7 @@
 
 /* ---------- ROBÔ 1: LINK DO WHATSAPP -> PINO ---------- */
 
-const HOSTS_DO_MAPS = /^https:\/\/((maps\.app\.goo\.gl|goo\.gl|g\.co|share\.google)|([\w-]+\.)*google\.com(\.br)?)(\/|$|\?)/i;
+const HOSTS_DO_MAPS = /^https:\/\/((maps\.app\.goo\.gl|goo\.gl|g\.co|share\.google)|maps\.apple(\.com)?|([\w-]+\.)*google\.com(\.br)?)(\/|$|\?)/i;
 
 /* Abre o link curto sem seguir sozinho: a cada passo olha se a coordenada já apareceu no endereço. */
 function abrirLink(link) {
@@ -21,7 +21,7 @@ function abrirLink(link) {
   const noCorpo = corpo.match(/!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/) || corpo.match(/center=(-?\d{1,2}\.\d+)(?:%2C|,)(-?\d{1,3}\.\d+)/);
   const p = noCorpo && pontoValido(noCorpo[1], noCorpo[2]);
   if (p) return { lat: p.lat, lng: p.lng, precisao: 'link', aviso: 'Confira o pino no mapa' };
-  const lugar = url.match(/\/maps\/(?:place|search)\/([^/@?]+)/) || url.match(/[?&]q=([^&]+)/);
+  const lugar = url.match(/\/maps\/(?:place|search)\/([^/@?]+)/) || url.match(/[?&]address=([^&]+)/) || url.match(/[?&](?:q|query|daddr|destination|name)=([^&]+)/);
   if (!lugar) return null;
   const nome = decodeURIComponent(lugar[1].replace(/\+/g, ' '));
   const g = Maps.newGeocoder().setRegion('br').setLanguage('pt-BR').setBounds(-21.31, -41.88, -17.89, -39.66).geocode(nome);

@@ -24,7 +24,10 @@ test('não inventa coordenada', () => {
 });
 test('reconhece link curto', () => {
   assert.ok(R.ehLinkCurto('veja https://maps.app.goo.gl/AbCd123?g_st=iw'));
-  assert.ok(!R.ehLinkCurto('https://maps.google.com/?q=-20.1,-40.1') && !R.ehLinkCurto('https://site-falso.com/maps.app.goo.gl/x'));
+  for (const u of ['https://www.google.com/maps/search/?api=1&query=Prefeitura+de+Vila+Velha', 'https://maps.google.com?q=Rua+A,+Viana&ftid=0x1:0x2', 'https://maps.apple.com/?q=Padaria', 'https://maps.apple/p/AbC'])
+    assert.ok(R.ehLinkCurto(u), u);
+  assert.deepEqual(R.extrairCoordenada('https://maps.apple.com/place?coordinate=-20.26381,-40.41653&name=Casa'), ponto(-20.26381, -40.41653));
+  assert.ok(!R.ehLinkCurto('https://maps.google.com/?q=-20.1,-40.1') && !R.ehLinkCurto('https://drive.google.com/x') && !R.ehLinkCurto('https://site-falso.com/maps.app.goo.gl/x'));
 });
 test('descobre o município pelo ponto, sem internet: as 78 sedes', () => {
   const erradas = MUNICIPIOS_ES.filter(m => R.municipioDoPonto(m.s[0], m.s[1], MUNICIPIOS_ES) !== m.n).map(m => m.n);

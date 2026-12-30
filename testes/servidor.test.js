@@ -38,6 +38,7 @@ test('robô do link: abre o link curto e acha o pino', () => {
 test('robô do link: passa pela tela de consentimento, usa o nome do lugar e não sai do Google', () => {
   const g = criarGoogle({ links: { [curto]: { vai: 'https://consent.google.com/ml?continue=' + encodeURIComponent('https://maps.google.com/?q=Padaria+Central,+Itarana') }, 'https://maps.app.goo.gl/fora': { vai: 'https://site-ruim.com/x' } }, lugares: { 'Padaria Central, Itarana': { lat: -19.87, lng: -40.87 } } });
   const p = g.G.abrirLink(curto); assert.equal(p.lat, -19.87); assert.equal(p.precisao, 'endereco'); assert.match(p.aviso, /confira/);
+  assert.equal(g.G.abrirLink('https://www.google.com/maps/search/?api=1&query=Padaria+Central,+Itarana').lat, -19.87);
   assert.equal(g.G.abrirLink('https://maps.app.goo.gl/fora'), null); assert.ok(!g.log.buscas.some(u => u.includes('site-ruim')));
 });
 test('robô do link: falhou, avisa e desiste depois de 5 tentativas', () => {

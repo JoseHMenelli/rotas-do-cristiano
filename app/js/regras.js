@@ -50,8 +50,9 @@ function pontoValido(lat, lng) {
 
 const acharUrl = texto => (String(texto ?? '').match(/https?:\/\/[^\s<>"]+/i) || [''])[0].replace(/[).,;]+$/, '');
 
+/* Link do Google Maps ou do Apple Maps sem coordenada à vista: quem resolve é o robô da planilha. */
 function ehLinkCurto(texto) {
-  return /^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs|share\.google)/i.test(acharUrl(texto));
+  return /^https?:\/\/(maps\.app\.goo\.gl\/|goo\.gl\/maps\/|g\.co\/kgs\/|share\.google\/|(www\.)?google\.com(\.br)?\/maps[/?]|maps\.google\.com(\.br)?[/?]|maps\.apple(\.com)?[/?])/i.test(acharUrl(texto)) && !extrairCoordenada(texto);
 }
 
 /* Procura a coordenada dentro do texto colado. Devolve {lat, lng} ou null.
@@ -62,7 +63,7 @@ function extrairCoordenada(texto) {
   const n = '(-?\\d{1,2}\\.\\d+)', m = '(-?\\d{1,3}\\.\\d+)';
   const formatos = [
     new RegExp(`!3d${n}!4d${m}`, 'g'),
-    new RegExp(`[?&](?:q|query|ll|daddr|destination|sll)=(?:loc:)?\\s*${n}\\s*,\\s*${m}`, 'g'),
+    new RegExp(`[?&](?:q|query|ll|daddr|destination|sll|coordinate)=(?:loc:)?\\s*${n}\\s*,\\s*${m}`, 'g'),
     new RegExp(`geo:${n},${m}`, 'g'),
     new RegExp(`/(?:search|place|dir)/[^@]*?${n},\\s*${m}`, 'g'),
     new RegExp(`@${n},${m}`, 'g'),
